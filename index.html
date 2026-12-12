@@ -7,6 +7,10 @@
 <meta name="description" content="DJ, водеща, озвучаване и ефекти за сватби, балове, кръщенета и фирмени партита в Карлово. Проверете свободна дата за вашето събитие.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://pepartyevents.agency/">
+<link rel="alternate" hreflang="bg" href="https://pepartyevents.agency/">
+<link rel="alternate" hreflang="en" href="https://pepartyevents.agency/?lang=en">
+<link rel="alternate" hreflang="ro" href="https://pepartyevents.agency/?lang=ro">
+<link rel="alternate" hreflang="x-default" href="https://pepartyevents.agency/">
 <meta name="theme-color" content="#2a1b2e">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
@@ -14,6 +18,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bg_BG">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
 <meta property="og:site_name" content="PE Party Events Agency">
 <meta property="og:title" content="DJ и водеща за сватби и събития в Карлово – PE Party Events Agency">
 <meta property="og:description" content="DJ, водеща, озвучаване и ефекти за сватби, балове, кръщенета и фирмени партита в Карлово. Проверете свободна дата за вашето събитие.">
@@ -44,14 +50,14 @@ section{padding:56px 0}
 .btn{display:inline-block;background:var(--gold-bg);color:#2a1b2e;font-weight:800;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
-.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden;padding:48px 0 0}
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden;padding:20px 0 0}
 .hero::before{content:"";position:absolute;inset:auto -20% 0 -20%;height:55%;background:radial-gradient(ellipse at 50% 100%,rgba(246,239,227,.55),rgba(246,239,227,0) 65%);filter:blur(8px)}
 .hero .wrap{position:relative}
 .brand{display:flex;align-items:center;gap:14px;font-family:'Playfair Display',serif;color:var(--gold-bg);margin-bottom:24px}
 .brand-logo{flex:none;display:block;width:76px;height:76px}
 .brand-logo img{display:block;width:100%;height:100%}
 .brand-name{font-size:1.25rem;line-height:1.2}
-@media(min-width:700px){.brand-logo{width:96px;height:96px;margin-left:-6px}.brand-name{font-size:1.4rem}.hero{padding-top:36px}}
+@media(min-width:700px){.brand-logo{width:96px;height:96px;margin-left:-6px}.brand-name{font-size:1.4rem}.hero{padding-top:16px}}
 @media(max-width:420px){.brand-logo{width:64px;height:64px}.brand-name{font-size:1.1rem}}
 html.intro-pending{overflow:hidden}
 html.intro-pending::before{content:"";position:fixed;inset:0;z-index:9998;background:var(--hero)}
@@ -189,7 +195,20 @@ body.form-in-view .consent{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .gal video{background:#000}
 @media(max-width:559px){.gal-photos figure:first-child,.gal-photos figure:last-child{grid-column:1/-1}}
 @media(min-width:900px){.gal{grid-template-columns:3fr 1fr;align-items:start}.gal-videos{grid-template-columns:1fr}}
+.langbar{background:var(--hero);display:flex;justify-content:center;padding:10px 16px 0}
+.lang{position:relative;display:inline-flex;align-items:center;color:var(--hero-ink)}
+.lang-ico{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--gold-bg);pointer-events:none}
+.lang select{-webkit-appearance:none;appearance:none;width:auto;min-width:11.5em;min-height:44px;padding:8px 40px 8px 42px;border-radius:999px;border:1px solid rgba(196,169,98,.65);background:rgba(246,239,227,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c4a962' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px;color:var(--hero-ink);font:600 .95rem/1.2 Manrope,system-ui,sans-serif;cursor:pointer}
+.lang select:hover{border-color:var(--gold-bg);background-color:rgba(246,239,227,.14)}
+.lang select:focus-visible{outline:3px solid var(--gold-bg);outline-offset:3px}
+.lang select option{color:#2a1b2e;background:#fffaf3}
+html.i18n-pending body{visibility:hidden}
 </style>
+<script>
+/* Език: ?lang=bg|en|ro има предимство, след това изборът от предишно посещение, иначе български. */
+(function(){var d=document.documentElement,L='bg';try{var m=/[?&]lang=(bg|en|ro)(?:&|$)/.exec(location.search);if(m)L=m[1];else{var s=localStorage.getItem('pe_lang');if(s==='en'||s==='ro')L=s}}catch(e){}
+window.PE_LANG=L;if(L!=='bg'){d.lang=L;d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},3000)}})();
+</script>
 <script>
 /* Начално лого: пуска се веднъж за сесия. ?intro=1 го показва пак, ?intro=0 го изключва. */
 (function(){try{
@@ -207,63 +226,65 @@ setTimeout(function(){d.classList.remove('intro-pending')},9000);
 </head>
 <body>
 
+<div class="langbar"><div class="lang"><svg class="lang-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg><select id="lang" aria-label="Език / Language / Limba"><option value="bg" lang="bg">Български</option><option value="en" lang="en">English</option><option value="ro" lang="ro">Română</option></select></div></div>
+
 <header class="hero">
 <div class="wrap">
 <div class="brand"><span class="brand-logo" id="brandLogo"><img src="media/logo-pe.webp" width="256" height="256" alt="" decoding="async"></span><span class="brand-name">PE Party Events Agency</span></div>
-<h1>Вашето събитие ще го помнят всички гости.</h1>
-<p class="lead">Сватби, балове, кръщенета и фирмени партита: DJ, водеща, озвучаване и ефекти от един екип в Карлово. Вие избирате датата, ние се грижим за залата да не остава празна.</p>
+<h1 data-i18n="hero.h1">Вашето събитие ще го помнят всички гости.</h1>
+<p data-i18n="hero.lead" class="lead">Сватби, балове, кръщенета и фирмени партита: DJ, водеща, озвучаване и ефекти от един екип в Карлово. Вие избирате датата, ние се грижим за залата да не остава празна.</p>
 <div class="cta-row">
-<a class="btn" href="#oferta">Провери свободна дата</a>
+<a data-i18n="cta.check" class="btn" href="#oferta">Провери свободна дата</a>
 </div>
 </div>
 <div class="proof"><div class="wrap">
-<span><a class="plain" href="https://www.google.com/maps?cid=11559230500015151244" target="_blank" rel="noopener"><b>4,9 ★</b> в Google</a></span>
-<span><b>Озвучавани</b> Бобан Здравкович, Тони Димитрова, Мира, Гуна Иванова и др.</span>
-<span><b>Отговор</b> в рамките на деня</span>
+<span><a data-i18n="proof.google" class="plain" href="https://www.google.com/maps?cid=11559230500015151244" target="_blank" rel="noopener"><b>4,9 ★</b> в Google</a></span>
+<span data-i18n="proof.sound"><b>Озвучавани</b> Бобан Здравкович, Тони Димитрова, Мира, Гуна Иванова и др.</span>
+<span data-i18n="proof.reply"><b>Отговор</b> в рамките на деня</span>
 </div></div>
 </header>
 <main id="sadurzhanie">
 
 <section id="koi-sme" style="background:var(--surface);border-block:1px solid var(--line)">
 <div class="wrap">
-<h2>Кои сме ние?</h2>
-<p class="sub">Ние сме Петър и Петя Дингилови, познати като DJ PEPI и DJ PEPITA, екипът зад PE Party Events Agency в Карлово. И двамата сме диджеи и водещи, затова музиката и програмата на вечерта вървят заедно.</p>
+<h2 data-i18n="about.h2">Кои сме ние?</h2>
+<p data-i18n="about.p1" class="sub">Ние сме Петър и Петя Дингилови, познати като DJ PEPI и DJ PEPITA, екипът зад PE Party Events Agency в Карлово. И двамата сме диджеи и водещи, затова музиката и програмата на вечерта вървят заедно.</p>
 <div class="grid c2" style="margin-top:20px">
-<div class="card person" style="background:var(--bg)"><img src="media/dj-pepi.webp" width="800" height="600" loading="lazy" alt="DJ PEPI – Петър Дингилов, с микрофон зад пулта"><h3>PEPI</h3><p class="note" style="margin:0">Петър Дингилов · DJ и водещ</p></div>
-<div class="card person" style="background:var(--bg)"><img src="media/dj-pepita.webp" width="800" height="600" loading="lazy" alt="DJ PEPITA – Петя Дингилова зад пулта"><h3>PEPITA</h3><p class="note" style="margin:0">Петя Дингилова · DJ и водеща</p></div>
+<div class="card person" style="background:var(--bg)"><img src="media/dj-pepi.webp" width="800" height="600" loading="lazy" alt="DJ PEPI – Петър Дингилов, с микрофон зад пулта" data-i18n-alt="about.pepi.alt"><h3>PEPI</h3><p data-i18n="about.pepi.role" class="note" style="margin:0">Петър Дингилов · DJ и водещ</p></div>
+<div class="card person" style="background:var(--bg)"><img src="media/dj-pepita.webp" width="800" height="600" loading="lazy" alt="DJ PEPITA – Петя Дингилова зад пулта" data-i18n-alt="about.pepita.alt"><h3>PEPITA</h3><p data-i18n="about.pepita.role" class="note" style="margin:0">Петя Дингилова · DJ и водеща</p></div>
 </div>
-<p class="sub" style="margin-top:20px">Подготвяме персонален плейлист по вашите желания и тези на гостите, водим важните моменти като ритуалите, танците и поздравите, и осигуряваме озвучаване, осветление и сценични ефекти за сватби, балове, кръщенета, частни партита и фирмени събития.</p>
-<p style="margin-top:22px"><button type="button" class="btn ghost" id="open-portfolio" aria-haspopup="dialog">Вижте портфолиото</button></p>
+<p data-i18n="about.p2" class="sub" style="margin-top:20px">Подготвяме персонален плейлист по вашите желания и тези на гостите, водим важните моменти като ритуалите, танците и поздравите, и осигуряваме озвучаване, осветление и сценични ефекти за сватби, балове, кръщенета, частни партита и фирмени събития.</p>
+<p style="margin-top:22px"><button data-i18n="about.btn" type="button" class="btn ghost" id="open-portfolio" aria-haspopup="dialog">Вижте портфолиото</button></p>
 </div>
 </section>
 
 <section id="za-vas">
 <div class="wrap">
-<h2>Събитието ви е една вечер. Музиката решава как ще я запомните.</h2>
-<p class="sub">Най-честите притеснения на организаторите и как ги решаваме.</p>
+<h2 data-i18n="why.h2">Събитието ви е една вечер. Музиката решава как ще я запомните.</h2>
+<p data-i18n="why.sub" class="sub">Най-честите притеснения на организаторите и как ги решаваме.</p>
 <div class="grid c3" style="margin-top:20px">
-<div class="card"><h3>„Ще има ли празен дансинг?“</h3><p>Правим плейлист с вас и четем залата на живо. Миксът се сменя според гостите, а не според списък.</p></div>
-<div class="card"><h3>„Кой ще води програмата?“</h3><p>Водеща и DJ са един екип. Ритуалите, поздравите и танците следват програма, която уточняваме предварително.</p></div>
-<div class="card"><h3>„Ами ако техниката откаже?“</h3><p>Професионално озвучаване и осветление, а резервна апаратура идва с нас на всяко събитие.</p></div>
+<div class="card"><h3 data-i18n="why.1.h">„Ще има ли празен дансинг?“</h3><p data-i18n="why.1.p">Правим плейлист с вас и четем залата на живо. Миксът се сменя според гостите, а не според списък.</p></div>
+<div class="card"><h3 data-i18n="why.2.h">„Кой ще води програмата?“</h3><p data-i18n="why.2.p">Водеща и DJ са един екип. Ритуалите, поздравите и танците следват програма, която уточняваме предварително.</p></div>
+<div class="card"><h3 data-i18n="why.3.h">„Ами ако техниката откаже?“</h3><p data-i18n="why.3.p">Професионално озвучаване и осветление, а резервна апаратура идва с нас на всяко събитие.</p></div>
 </div>
 </div>
 </section>
 
 <section id="galeria" style="background:var(--surface);border-block:1px solid var(--line)">
-<div class="wrap"><h2>Вижте как изглежда вашата зала.</h2></div>
+<div class="wrap"><h2 data-i18n="gal.h2">Вижте как изглежда вашата зала.</h2></div>
 <div class="wrap wide">
 <div class="gal">
 <div class="gal-photos">
-<figure><img src="media/purvi-tanc-dim.webp" alt="Първи танц със студен дим и фонтани" loading="lazy" decoding="async" width="1000" height="750"></figure>
-<figure><img src="media/fontani-baloni.webp" alt="Студени фонтани и балони над дансинга" loading="lazy" decoding="async" width="1000" height="750"></figure>
-<figure><img src="media/celuv-dim.webp" alt="Младоженците в студен дим" loading="lazy" decoding="async" width="1000" height="750"></figure>
-<figure><img src="media/purvi-tanc-mehuri.webp" alt="Първи танц със светлинни ефекти и сапунени мехури" loading="lazy" decoding="async" width="1000" height="750"></figure>
-<figure><img src="media/tanc-dim-baloni.webp" alt="Първи танц в студен дим и бели балони" loading="lazy" decoding="async" width="1000" height="750"></figure>
-<figure><img src="media/svetlinni-efekti.webp" alt="Светлинни лъчи над празнично подредена маса" loading="lazy" decoding="async" width="1000" height="750"></figure>
+<figure><img src="media/purvi-tanc-dim.webp" alt="Първи танц със студен дим и фонтани" data-i18n-alt="gal.1" loading="lazy" decoding="async" width="1000" height="750"></figure>
+<figure><img src="media/fontani-baloni.webp" alt="Студени фонтани и балони над дансинга" data-i18n-alt="gal.2" loading="lazy" decoding="async" width="1000" height="750"></figure>
+<figure><img src="media/celuv-dim.webp" alt="Младоженците в студен дим" data-i18n-alt="gal.3" loading="lazy" decoding="async" width="1000" height="750"></figure>
+<figure><img src="media/purvi-tanc-mehuri.webp" alt="Първи танц със светлинни ефекти и сапунени мехури" data-i18n-alt="gal.4" loading="lazy" decoding="async" width="1000" height="750"></figure>
+<figure><img src="media/tanc-dim-baloni.webp" alt="Първи танц в студен дим и бели балони" data-i18n-alt="gal.5" loading="lazy" decoding="async" width="1000" height="750"></figure>
+<figure><img src="media/svetlinni-efekti.webp" alt="Светлинни лъчи над празнично подредена маса" data-i18n-alt="gal.6" loading="lazy" decoding="async" width="1000" height="750"></figure>
 </div>
 <div class="gal-videos">
-<video controls playsinline preload="none" poster="media/video-fontani.webp" aria-label="Първи танц със студени фонтани и балони" width="540" height="720" style="aspect-ratio:3/4"><source src="media/video-fontani.mp4" type="video/mp4"></video>
-<video controls playsinline preload="none" poster="media/video-efekti.webp" aria-label="Студен дим, светлини и ефекти на дансинга" width="540" height="960" style="aspect-ratio:9/16"><source src="media/video-efekti.mp4" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="media/video-fontani.webp" aria-label="Първи танц със студени фонтани и балони" data-i18n-aria-label="gal.v1" width="540" height="720" style="aspect-ratio:3/4"><source src="media/video-fontani.mp4" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="media/video-efekti.webp" aria-label="Студен дим, светлини и ефекти на дансинга" data-i18n-aria-label="gal.v2" width="540" height="960" style="aspect-ratio:9/16"><source src="media/video-efekti.mp4" type="video/mp4"></video>
 </div>
 </div>
 </div>
@@ -271,178 +292,179 @@ setTimeout(function(){d.classList.remove('intro-pending')},9000);
 
 <section class="band" id="kak">
 <div class="wrap">
-<h2>Резервирате за 3 стъпки.</h2>
+<h2 data-i18n="how.h2">Резервирате за 3 стъпки.</h2>
 <ol class="steps" style="margin-top:22px">
-<li><b>Пращате дата и зала.</b><br><span class="sub">Формата отнема 1 минута.</span></li>
-<li><b>Получавате оферта до 24 часа.</b><br><span class="sub">С ясна цена и какво включва.</span></li>
-<li><b>Среща и аванс.</b><br><span class="sub">Датата е ваша, а програмата уточняваме заедно.</span></li>
+<li><b data-i18n="how.1.h">Пращате дата и зала.</b><br><span data-i18n="how.1.p" class="sub">Формата отнема 1 минута.</span></li>
+<li><b data-i18n="how.2.h">Получавате оферта до 24 часа.</b><br><span data-i18n="how.2.p" class="sub">С ясна цена и какво включва.</span></li>
+<li><b data-i18n="how.3.h">Среща и аванс.</b><br><span data-i18n="how.3.p" class="sub">Датата е ваша, а програмата уточняваме заедно.</span></li>
 </ol>
 </div>
 </section>
 
 <section id="otzivi">
 <div class="wrap">
-<h2>Какво казват нашите клиенти.</h2>
-<p><a class="plain" href="https://www.google.com/maps?cid=11559230500015151244" target="_blank" rel="noopener"><span class="stars">★★★★★</span> 4,9 от 12 отзива в Google</a></p>
+<h2 data-i18n="rev.h2">Какво казват нашите клиенти.</h2>
+<p><a data-i18n="rev.link" class="plain" href="https://www.google.com/maps?cid=11559230500015151244" target="_blank" rel="noopener"><span class="stars">★★★★★</span> 4,9 от 12 отзива в Google</a></p>
 <div class="grid c2" id="text-reviews" style="margin-top:20px">
-<figure class="card quote"><div class="stars" role="img" aria-label="5 от 5 звезди">★★★★★</div><blockquote>Огромни благодарности на dj.pepita.peychewa и PE Party Events Agency за професионалното им отношение, за страхотната атмосфера, която създадоха, за отзивчивостта им, за това, че направиха един страхотен купон.<br>Препоръчвам !!!<br>Страхотни сте!!</blockquote><figcaption><b>Гергана Николова</b><br><span class="note">Отзив в Google</span></figcaption></figure>
-<figure class="card quote"><div class="stars" role="img" aria-label="5 от 5 звезди">★★★★★</div><blockquote>Силно препоръчвам, направиха страхотно нашето парти!<br>И двамата са много добри!<br>Осветление, правилно подбрана музика за всички възрасти!</blockquote><figcaption><b>GALINA SOULEVA</b><br><span class="note">Отзив в Google</span></figcaption></figure>
+<figure class="card quote"><div class="stars" role="img" aria-label="5 от 5 звезди" data-i18n-aria-label="rev.stars">★★★★★</div><blockquote lang="bg">Огромни благодарности на dj.pepita.peychewa и PE Party Events Agency за професионалното им отношение, за страхотната атмосфера, която създадоха, за отзивчивостта им, за това, че направиха един страхотен купон.<br>Препоръчвам !!!<br>Страхотни сте!!</blockquote><figcaption><b>Гергана Николова</b><br><span data-i18n="rev.src" class="note">Отзив в Google</span></figcaption></figure>
+<figure class="card quote"><div class="stars" role="img" aria-label="5 от 5 звезди" data-i18n-aria-label="rev.stars">★★★★★</div><blockquote lang="bg">Силно препоръчвам, направиха страхотно нашето парти!<br>И двамата са много добри!<br>Осветление, правилно подбрана музика за всички възрасти!</blockquote><figcaption><b>GALINA SOULEVA</b><br><span data-i18n="rev.src" class="note">Отзив в Google</span></figcaption></figure>
 </div>
+<p class="note" data-i18n="rev.note" data-nonbg hidden style="margin-top:14px"></p>
 <!-- Видео отзиви: картите са скрити, докато няма истински видеофайл. Третата е свободна: data-video="media/otziv3.mp4", data-poster="media/otziv3.webp" (кадър преди пускане) и попълнете имената и описанието, напр. <b>Мария и Иван</b> / <span class="note">Сватба, зала X, юни 2026</span>. Само реални отзиви. -->
 <div class="grid c3" id="reviews" style="margin-top:20px" hidden>
-<div class="card" data-review hidden><div class="ph" style="aspect-ratio:9/16" data-video="media/otziv1.mp4" data-poster="media/otziv1.webp">Видео отзив 1</div></div>
-<div class="card" data-review hidden><div class="ph b" style="aspect-ratio:9/16" data-video="media/otziv2.mp4" data-poster="media/otziv2.webp">Видео отзив 2</div></div>
-<div class="card" data-review hidden><div class="ph c" style="aspect-ratio:9/16" data-video="" data-poster="">Видео отзив 3</div><p style="margin-top:12px"><b></b><br><span class="note"></span></p></div>
+<div class="card" data-review hidden><div class="ph" style="aspect-ratio:9/16" data-video="media/otziv1.mp4" data-poster="media/otziv1.webp" data-i18n="js.video1">Видео отзив 1</div></div>
+<div class="card" data-review hidden><div class="ph b" style="aspect-ratio:9/16" data-video="media/otziv2.mp4" data-poster="media/otziv2.webp" data-i18n="js.video2">Видео отзив 2</div></div>
+<div class="card" data-review hidden><div class="ph c" style="aspect-ratio:9/16" data-video="" data-poster="" data-i18n="js.video3">Видео отзив 3</div><p style="margin-top:12px"><b></b><br><span class="note"></span></p></div>
 </div>
-<p class="artists" style="margin-top:22px">Озвучавали сме още: Райна, ДИА, Валя, Велислава и Ива Костадинови, Пламена Петрова, Антония Маркова, Цвети Радойчева и дует „Expose“.</p>
+<p data-i18n="rev.artists" class="artists" style="margin-top:22px">Озвучавали сме още: Райна, ДИА, Валя, Велислава и Ива Костадинови, Пламена Петрова, Антония Маркова, Цвети Радойчева и дует „Expose“.</p>
 </div>
 </section>
 
 <section style="background:var(--surface);border-block:1px solid var(--line)">
 <div class="wrap" id="oferta">
-<h2>Проверете дали датата ви е свободна.</h2>
-<p class="sub">Попълнете формата и ще ви отговорим с оферта до 24 часа. Без ангажимент.</p>
+<h2 data-i18n="form.h2">Проверете дали датата ви е свободна.</h2>
+<p data-i18n="form.sub" class="sub">Попълнете формата и ще ви отговорим с оферта до 24 часа. Без ангажимент.</p>
 <form id="f" style="margin-top:22px" novalidate>
 <div class="two">
-<label>Дата на събитието<input type="date" name="date" required></label>
-<label>Вид събитие<select name="type"><option>Сватба</option><option>Кръщене</option><option>Абитуриентски бал</option><option>Рожден ден</option><option>Фирмено парти</option></select></label>
+<label><span data-i18n="f.date">Дата на събитието</span><input type="date" name="date" required></label>
+<label><span data-i18n="f.type">Вид събитие</span><select name="type"><option data-i18n="t.wedding" value="Сватба">Сватба</option><option data-i18n="t.christening" value="Кръщене">Кръщене</option><option data-i18n="t.ball" value="Абитуриентски бал">Абитуриентски бал</option><option data-i18n="t.birthday" value="Рожден ден">Рожден ден</option><option data-i18n="t.corporate" value="Фирмено парти">Фирмено парти</option></select></label>
 </div>
 <p class="warn" id="warn" role="status"></p>
 <div class="two">
-<label>Град и зала<input name="venue" placeholder="Напр. Карлово, зала…"></label>
-<label>Брой гости<input name="guests" inputmode="numeric" placeholder="Напр. 120"></label>
+<label><span data-i18n="f.venue">Град и зала</span><input name="venue" placeholder="Напр. Карлово, зала…" data-i18n-placeholder="f.venue.ph"></label>
+<label><span data-i18n="f.guests">Брой гости</span><input name="guests" inputmode="numeric" placeholder="Напр. 120" data-i18n-placeholder="f.guests.ph"></label>
 </div>
 <div class="two">
-<label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxx xxx" required></label>
-<label>Вашето име<input name="name" autocomplete="name" placeholder="Напр. Мария"></label>
+<label><span data-i18n="f.phone">Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xx xxx xxx" data-i18n-placeholder="f.phone.ph" required></label>
+<label><span data-i18n="f.name">Вашето име</span><input name="name" autocomplete="name" placeholder="Напр. Мария" data-i18n-placeholder="f.name.ph"></label>
 </div>
 <div class="hp" aria-hidden="true"><label>Уебсайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
-<button class="btn" type="submit">Изпрати запитване</button>
+<button data-i18n="f.submit" class="btn" type="submit">Изпрати запитване</button>
 <p class="ok" id="ok" role="status"></p>
 <p class="err" id="err" role="alert"></p>
-<p class="note">С изпращането се съгласявате данните ви да бъдат използвани за отговор на запитването. <a href="privacy.html">Политика за поверителност</a>.</p>
-<p class="note">Или пишете директно: <a href="viber://chat?number=%2B359882806711">Viber</a> · <a href="tel:+359882806711">0882 80 67 11</a> · <a href="tel:+359888035899">0888 03 58 99</a></p>
+<p data-i18n="f.consent" class="note">С изпращането се съгласявате данните ви да бъдат използвани за отговор на запитването. <a href="privacy.html">Политика за поверителност</a>.</p>
+<p data-i18n="f.direct" class="note">Или пишете директно: <a href="viber://chat?number=%2B359882806711">Viber</a> · <a href="tel:+359882806711">0882 80 67 11</a> · <a href="tel:+359888035899">0888 03 58 99</a></p>
 </form>
 </div>
 </section>
 
 <section id="vuprosi">
 <div class="wrap">
-<h2>Често задавани въпроси.</h2>
-<details><summary>За какви събития работите?</summary><p>За сватби, балове, кръщенета, рождени дни и фирмени партита. Запитването е същото, а офертата се съставя според събитието.</p></details>
-<details><summary>Колко време по-рано да резервирам?</summary><p>За събота в сезона препоръчваме 6 до 12 месеца. Проверете датата си, дори ако събитието е скоро.</p></details>
-<details><summary>В кои градове работите?</summary><p>Карлово, Пловдив и околностите. За други градове питайте в запитването.</p></details>
-<details><summary>Мога ли да избера песните?</summary><p>Да. Подготвяме плейлист заедно: песните, които искате, и тези, които не искате да чуете.</p></details>
-<details><summary>Има ли аванс?</summary><p>Датата се заключва с аванс, а размерът се уточнява в офертата.</p></details>
+<h2 data-i18n="faq.h2">Често задавани въпроси.</h2>
+<details><summary data-i18n="faq.1.q">За какви събития работите?</summary><p data-i18n="faq.1.a">За сватби, балове, кръщенета, рождени дни и фирмени партита. Запитването е същото, а офертата се съставя според събитието.</p></details>
+<details><summary data-i18n="faq.2.q">Колко време по-рано да резервирам?</summary><p data-i18n="faq.2.a">За събота в сезона препоръчваме 6 до 12 месеца. Проверете датата си, дори ако събитието е скоро.</p></details>
+<details><summary data-i18n="faq.3.q">В кои градове работите?</summary><p data-i18n="faq.3.a">Карлово, Пловдив и околностите. За други градове питайте в запитването.</p></details>
+<details><summary data-i18n="faq.4.q">Мога ли да избера песните?</summary><p data-i18n="faq.4.a">Да. Подготвяме плейлист заедно: песните, които искате, и тези, които не искате да чуете.</p></details>
+<details><summary data-i18n="faq.5.q">Има ли аванс?</summary><p data-i18n="faq.5.a">Датата се заключва с аванс, а размерът се уточнява в офертата.</p></details>
 </div>
 </section>
 
 <section class="band" style="text-align:center">
 <div class="wrap">
-<h2>Свободни дати за 2027 г. се пълнят.</h2>
-<p class="sub" style="margin-inline:auto">Проверете вашата още днес.</p>
-<a class="btn" href="#oferta">Провери свободна дата</a>
+<h2 data-i18n="band.h2">Свободни дати за 2027 г. се пълнят.</h2>
+<p data-i18n="band.p" class="sub" style="margin-inline:auto">Проверете вашата още днес.</p>
+<a data-i18n="cta.check" class="btn" href="#oferta">Провери свободна дата</a>
 </div>
 </section>
 
 <dialog id="portfolio" aria-labelledby="pf-title">
-<div class="pf-bar"><h2 id="pf-title">Портфолио</h2><button type="button" class="pf-x" data-close aria-label="Затвори портфолиото">×</button></div>
+<div class="pf-bar"><h2 data-i18n="pf.title" id="pf-title">Портфолио</h2><button type="button" class="pf-x" data-close aria-label="Затвори портфолиото" data-i18n-aria-label="pf.close">×</button></div>
 <div class="pf-body">
-<nav class="pf-nav" aria-label="Съдържание на портфолиото">
-<button type="button" data-goto="pf-za">За Петър</button><button type="button" data-goto="pf-obekti">Обекти</button><button type="button" data-goto="pf-izp">Изпълнители</button><button type="button" data-goto="pf-stilove">Стилове</button><button type="button" data-goto="pf-ekip">Екип</button><button type="button" data-goto="pf-bio">Автобиографии</button><button type="button" data-goto="pf-tehnika">Техника</button><button type="button" data-goto="pf-efekti">Ефекти</button><button type="button" data-goto="pf-360">360° будка</button><button type="button" data-goto="pf-kontakti">Контакти</button>
+<nav class="pf-nav" aria-label="Съдържание на портфолиото" data-i18n-aria-label="pf.nav">
+<button data-i18n="pf.nav.about" type="button" data-goto="pf-za">За Петър</button><button data-i18n="pf.venues" type="button" data-goto="pf-obekti">Обекти</button><button data-i18n="pf.artists" type="button" data-goto="pf-izp">Изпълнители</button><button data-i18n="pf.styles" type="button" data-goto="pf-stilove">Стилове</button><button data-i18n="pf.team" type="button" data-goto="pf-ekip">Екип</button><button data-i18n="pf.bios" type="button" data-goto="pf-bio">Автобиографии</button><button data-i18n="pf.equip" type="button" data-goto="pf-tehnika">Техника</button><button data-i18n="pf.effects.nav" type="button" data-goto="pf-efekti">Ефекти</button><button data-i18n="pf.360.nav" type="button" data-goto="pf-360">360° будка</button><button data-i18n="pf.contact" type="button" data-goto="pf-kontakti">Контакти</button>
 </nav>
 <div class="pf-sec pf-about" id="pf-za">
-<img src="media/portfolio-pepi.webp" width="480" height="687" loading="lazy" alt="DJ PEPI – Петър Дингилов с микрофон зад пулта">
+<img src="media/portfolio-pepi.webp" width="480" height="687" loading="lazy" alt="DJ PEPI – Петър Дингилов с микрофон зад пулта" data-i18n-alt="pf.pepi.alt">
 <div>
-<h3>Петър Дингилов, DJ PEPI</h3>
+<h3 data-i18n="pf.pepi.h">Петър Дингилов, DJ PEPI</h3>
 <ul class="pf-time">
-<li><b>2005</b> Първи стъпки като DJ в клуб „Passport“ в Сопот и в „OPIUM night bar“ в Карлово.</li>
-<li><b>2007</b> Работа в Пловдив: ресторантите „Острова“ и „Марбея“ и четиризвездния хотел „Интелкооп“. В хотела озвучава десетки танцови групи и ансамбли, сред които „Пирин“, „Тракия“, „Нестини“, „Антерия“ и „Хоп-Троп“.</li>
-<li><b>2005–2015</b> Озвучава частни събития и тържества: сватби, кръщенета, юбилеи, а също и събития на високопоставени бизнес и политически личности.</li>
-<li><b>2015–2023</b> Част от музикалната агенция SPS Music Agency и нейното портфолио.</li>
+<li data-i18n="pf.t1"><b>2005</b> Първи стъпки като DJ в клуб „Passport“ в Сопот и в „OPIUM night bar“ в Карлово.</li>
+<li data-i18n="pf.t2"><b>2007</b> Работа в Пловдив: ресторантите „Острова“ и „Марбея“ и четиризвездния хотел „Интелкооп“. В хотела озвучава десетки танцови групи и ансамбли, сред които „Пирин“, „Тракия“, „Нестини“, „Антерия“ и „Хоп-Троп“.</li>
+<li data-i18n="pf.t3"><b>2005–2015</b> Озвучава частни събития и тържества: сватби, кръщенета, юбилеи, а също и събития на високопоставени бизнес и политически личности.</li>
+<li data-i18n="pf.t4"><b>2015–2023</b> Част от музикалната агенция SPS Music Agency и нейното портфолио.</li>
 </ul>
 </div>
 </div>
 <div class="pf-sec" id="pf-obekti">
-<h3>Обекти</h3>
-<p>Хотели и комплекси в Разлог, Банско, Баня и Велинград:</p>
+<h3 data-i18n="pf.venues">Обекти</h3>
+<p data-i18n="pf.venues.p">Хотели и комплекси в Разлог, Банско, Баня и Велинград:</p>
 <ul class="chips">
-<li>Pirin Golf and Spa и ресторантите към комплекса</li><li>Хотел „Катарино“</li><li>Гранд хотел Банско</li><li>Aparthotel „Saint George Palace“</li><li>Hot Springs Medical and Spa</li><li>Хотел „Кемпински“</li><li>Гранд Арена Банско</li><li>Хотел „Белведере“</li><li>СПА хотел „Свети Спас“</li><li>СПА клуб „Бор“</li>
+<li data-i18n="pf.v1">Pirin Golf and Spa и ресторантите към комплекса</li><li data-i18n="pf.v2">Хотел „Катарино“</li><li data-i18n="pf.v3">Гранд хотел Банско</li><li data-i18n="pf.v4">Aparthotel „Saint George Palace“</li><li>Hot Springs Medical and Spa</li><li data-i18n="pf.v5">Хотел „Кемпински“</li><li data-i18n="pf.v6">Гранд Арена Банско</li><li data-i18n="pf.v7">Хотел „Белведере“</li><li data-i18n="pf.v8">СПА хотел „Свети Спас“</li><li data-i18n="pf.v9">СПА клуб „Бор“</li>
 </ul>
 </div>
 <div class="pf-sec" id="pf-izp">
-<h3>Изпълнители</h3>
-<p>Озвучавани изпълнители: Бобан Здравкович, Тони Димитрова, Райна, DIA, Валя, Мира, Гуна Иванова, Велислава и Ива Костадинови, Пламена Петрова, Антония Маркова, Цвети Радойчева, дует „Expose“ и много други.</p>
+<h3 data-i18n="pf.artists">Изпълнители</h3>
+<p data-i18n="pf.artists.p">Озвучавани изпълнители: Бобан Здравкович, Тони Димитрова, Райна, DIA, Валя, Мира, Гуна Иванова, Велислава и Ива Костадинови, Пламена Петрова, Антония Маркова, Цвети Радойчева, дует „Expose“ и много други.</p>
 </div>
 <div class="pf-sec" id="pf-stilove">
-<h3>Стилове</h3>
-<p>Пускаме и озвучаваме разнообразна музика според желанието и вкуса на клиента:</p>
+<h3 data-i18n="pf.styles">Стилове</h3>
+<p data-i18n="pf.styles.p">Пускаме и озвучаваме разнообразна музика според желанието и вкуса на клиента:</p>
 <ul class="chips">
-<li>Народна</li><li>Поп-фолк</li><li>Поп</li><li>Естрада</li><li>Рок</li><li>Латино</li><li>Гръцка</li><li>Сръбска</li><li>Румънска</li><li>Турска и ориенталска</li><li>Руски романси</li><li>Френски шансони</li><li>Италианска</li><li>Англоезични хитове</li><li>Евъргрийни</li><li>и още</li>
+<li data-i18n="pf.s1">Народна</li><li data-i18n="pf.s2">Поп-фолк</li><li data-i18n="pf.s3">Поп</li><li data-i18n="pf.s4">Естрада</li><li data-i18n="pf.s5">Рок</li><li data-i18n="pf.s6">Латино</li><li data-i18n="pf.s7">Гръцка</li><li data-i18n="pf.s8">Сръбска</li><li data-i18n="pf.s9">Румънска</li><li data-i18n="pf.s10">Турска и ориенталска</li><li data-i18n="pf.s11">Руски романси</li><li data-i18n="pf.s12">Френски шансони</li><li data-i18n="pf.s13">Италианска</li><li data-i18n="pf.s14">Англоезични хитове</li><li data-i18n="pf.s15">Евъргрийни</li><li data-i18n="pf.s16">и още</li>
 </ul>
 </div>
 <div class="pf-sec" id="pf-ekip">
-<h3>Екип</h3>
+<h3 data-i18n="pf.team">Екип</h3>
 <div class="pf-trio">
-<figure><img src="media/pf-ekip-pepi.webp" width="560" height="478" loading="lazy" alt="Петър Дингилов, DJ PEPI, зад пулта"><figcaption>Петър Дингилов<br><span class="note">DJ и водещ</span></figcaption></figure>
-<figure><img src="media/pf-ekip-dvamata.webp" width="720" height="559" loading="lazy" alt="DJ PEPI и DJ PEPITA"><figcaption>DJ's PEPI</figcaption></figure>
-<figure><img src="media/pf-ekip-pepita.webp" width="560" height="478" loading="lazy" alt="Петя Пейчева, DJ PEPITA, с микрофон"><figcaption>Петя Пейчева<br><span class="note">DJ и водеща</span></figcaption></figure>
+<figure><img src="media/pf-ekip-pepi.webp" width="560" height="478" loading="lazy" alt="Петър Дингилов, DJ PEPI, зад пулта" data-i18n-alt="pf.team.a1"><figcaption data-i18n="pf.team.ppl1">Петър Дингилов<br><span class="note">DJ и водещ</span></figcaption></figure>
+<figure><img src="media/pf-ekip-dvamata.webp" width="720" height="559" loading="lazy" alt="DJ PEPI и DJ PEPITA" data-i18n-alt="pf.team.a2"><figcaption>DJ's PEPI</figcaption></figure>
+<figure><img src="media/pf-ekip-pepita.webp" width="560" height="478" loading="lazy" alt="Петя Пейчева, DJ PEPITA, с микрофон" data-i18n-alt="pf.team.a3"><figcaption data-i18n="pf.team.ppl3">Петя Пейчева<br><span class="note">DJ и водеща</span></figcaption></figure>
 </div>
-<p style="margin-top:14px">Екипът разполага с озвучител, осветител и фотограф.</p>
+<p data-i18n="pf.team.p" style="margin-top:14px">Екипът разполага с озвучител, осветител и фотограф.</p>
 </div>
 <div class="pf-sec" id="pf-bio">
-<h3>Автобиографии</h3>
+<h3 data-i18n="pf.bios">Автобиографии</h3>
 <div class="pf-cvs">
-<div class="pf-cv"><img src="media/pf-bio-pepi.webp" width="420" height="596" loading="lazy" alt="Петър Дингилов в бяла риза и папийонка с микрофон">
-<div><h4>Петър Дингилов</h4>
-<dl class="pf-dl"><dt>Образование</dt><dd>2001–2005, Техникум по механотехника, двигатели с вътрешно горене, Карлово.</dd>
-<dt>Трудов стаж</dt><dd>От 2001 г. до днес: DJ и водещ на сватби и партита из цяла България.<br>От 2005 г. до днес: военнослужещ в Българската армия, поделение в Карлово.</dd>
-<dt>Хоби</dt><dd>От 2020 г.: любител-летец, парапланер и делтапланер.</dd>
-<dt>Шофьорска книжка</dt><dd>Професионална, категория C.</dd></dl></div></div>
-<div class="pf-cv"><img src="media/pf-bio-pepita.webp" width="420" height="596" loading="lazy" alt="Петя Пейчева със слушалки зад пулта">
-<div><h4>Петя Пейчева</h4>
-<dl class="pf-dl"><dt>Образование</dt><dd>2011–2015, Професионална гимназия „Крум Попов“, Левски, специалност „Предприемачество“.</dd>
-<dt>Трудов стаж</dt><dd>От 2015 г. до днес: DJ и водеща на сватби и партита из цяла България.</dd>
-<dt>Хобита</dt><dd>Пеене, рисуване, любител на мотоспорта.</dd>
-<dt>Шофьорска книжка</dt><dd>Категория B.</dd></dl></div></div>
+<div class="pf-cv"><img src="media/pf-bio-pepi.webp" width="420" height="596" loading="lazy" alt="Петър Дингилов в бяла риза и папийонка с микрофон" data-i18n-alt="pf.bio.a1">
+<div><h4 data-i18n="pf.bio.n1">Петър Дингилов</h4>
+<dl class="pf-dl"><dt data-i18n="pf.edu">Образование</dt><dd data-i18n="pf.bio.e1">2001–2005, Техникум по механотехника, двигатели с вътрешно горене, Карлово.</dd>
+<dt data-i18n="pf.work">Трудов стаж</dt><dd data-i18n="pf.bio.w1">От 2001 г. до днес: DJ и водещ на сватби и партита из цяла България.<br>От 2005 г. до днес: военнослужещ в Българската армия, поделение в Карлово.</dd>
+<dt data-i18n="pf.hobby">Хоби</dt><dd data-i18n="pf.bio.h1">От 2020 г.: любител-летец, парапланер и делтапланер.</dd>
+<dt data-i18n="pf.licence">Шофьорска книжка</dt><dd data-i18n="pf.bio.l1">Професионална, категория C.</dd></dl></div></div>
+<div class="pf-cv"><img src="media/pf-bio-pepita.webp" width="420" height="596" loading="lazy" alt="Петя Пейчева със слушалки зад пулта" data-i18n-alt="pf.bio.a2">
+<div><h4 data-i18n="pf.bio.n2">Петя Пейчева</h4>
+<dl class="pf-dl"><dt data-i18n="pf.edu">Образование</dt><dd data-i18n="pf.bio.e2">2011–2015, Професионална гимназия „Крум Попов“, Левски, специалност „Предприемачество“.</dd>
+<dt data-i18n="pf.work">Трудов стаж</dt><dd data-i18n="pf.bio.w2">От 2015 г. до днес: DJ и водеща на сватби и партита из цяла България.</dd>
+<dt data-i18n="pf.hobbies">Хобита</dt><dd data-i18n="pf.bio.h2">Пеене, рисуване, любител на мотоспорта.</dd>
+<dt data-i18n="pf.licence">Шофьорска книжка</dt><dd data-i18n="pf.bio.l2">Категория B.</dd></dl></div></div>
 </div>
 </div>
 <div class="pf-sec" id="pf-tehnika">
-<h3>Техника</h3>
+<h3 data-i18n="pf.equip">Техника</h3>
 <div class="pf-tech">
-<div><h4>Тонколони</h4><ul><li>2 бр. RCF 712</li><li>2 бр. RCF 715</li><li>4 бр. RCF 3108 SUB</li><li>2 бр. RCF 905 SUB</li></ul></div>
-<div><h4>Осветление</h4><ul><li>2 бр. Beam Spot 250 W</li><li>4 бр. парове 9/18</li><li>2 бр. мувинг хедове</li><li>2 бр. спотове</li><li>1 бр. блиц 350 W</li></ul></div>
-<div><h4>Микрофони</h4><ul><li>2 бр. Shure 87A</li><li>Shure SD565</li><li>Sennheiser E 945</li><li>AKG</li></ul></div>
-<div><h4>Конзоли</h4><ul><li>2 бр. Pioneer DDJ-SX2</li><li>Pioneer XDJ-XZ</li></ul></div>
-<div><h4>Пултове</h4><ul><li>2 бр. пулт Yamaha</li><li>1 бр. пулт Dynacord CMS 600, в кейс с вграден микрофон, готов за озвучаване на изпълнител</li></ul></div>
-<div><h4>Ефекти</h4><ul><li>Машина за дим и машина за тежък дим</li><li>Машина за балончета (тип сапунени)</li><li>4 бр. искрящи фонтани</li></ul></div>
+<div><h4 data-i18n="pf.eq.h1">Тонколони</h4><ul><li data-i18n="pf.eq.1">2 бр. RCF 712</li><li data-i18n="pf.eq.2">2 бр. RCF 715</li><li data-i18n="pf.eq.3">4 бр. RCF 3108 SUB</li><li data-i18n="pf.eq.4">2 бр. RCF 905 SUB</li></ul></div>
+<div><h4 data-i18n="pf.eq.h2">Осветление</h4><ul><li data-i18n="pf.eq.5">2 бр. Beam Spot 250 W</li><li data-i18n="pf.eq.6">4 бр. парове 9/18</li><li data-i18n="pf.eq.7">2 бр. мувинг хедове</li><li data-i18n="pf.eq.8">2 бр. спотове</li><li data-i18n="pf.eq.9">1 бр. блиц 350 W</li></ul></div>
+<div><h4 data-i18n="pf.eq.h3">Микрофони</h4><ul><li data-i18n="pf.eq.10">2 бр. Shure 87A</li><li>Shure SD565</li><li>Sennheiser E 945</li><li>AKG</li></ul></div>
+<div><h4 data-i18n="pf.eq.h4">Конзоли</h4><ul><li data-i18n="pf.eq.11">2 бр. Pioneer DDJ-SX2</li><li>Pioneer XDJ-XZ</li></ul></div>
+<div><h4 data-i18n="pf.eq.h5">Пултове</h4><ul><li data-i18n="pf.eq.12">2 бр. пулт Yamaha</li><li data-i18n="pf.eq.13">1 бр. пулт Dynacord CMS 600, в кейс с вграден микрофон, готов за озвучаване на изпълнител</li></ul></div>
+<div><h4 data-i18n="pf.effects.nav">Ефекти</h4><ul><li data-i18n="pf.eq.14">Машина за дим и машина за тежък дим</li><li data-i18n="pf.eq.15">Машина за балончета (тип сапунени)</li><li data-i18n="pf.eq.16">4 бр. искрящи фонтани</li></ul></div>
 </div>
 </div>
 <div class="pf-sec" id="pf-efekti">
-<h3>Сценични ефекти</h3>
-<ul class="chips"><li>Тежък дим</li><li>Искрящи фонтани</li><li>Експлодиращи балони</li><li>Огнено цвете</li><li>Цветни фойерверки</li></ul>
+<h3 data-i18n="pf.fx.h">Сценични ефекти</h3>
+<ul class="chips"><li data-i18n="pf.fx1">Тежък дим</li><li data-i18n="pf.fx2">Искрящи фонтани</li><li data-i18n="pf.fx3">Експлодиращи балони</li><li data-i18n="pf.fx4">Огнено цвете</li><li data-i18n="pf.fx5">Цветни фойерверки</li></ul>
 <div class="pf-shots">
-<img src="media/pf-efekt-dim.webp" width="480" height="566" loading="lazy" alt="Първи танц в тежък дим"><img src="media/pf-efekt-fontani.webp" width="480" height="566" loading="lazy" alt="Младоженци сред искрящи фонтани"><img src="media/pf-efekt-cvete.webp" width="520" height="571" loading="lazy" alt="Огнено цвете и целувка на младоженци">
+<img src="media/pf-efekt-dim.webp" width="480" height="566" loading="lazy" alt="Първи танц в тежък дим" data-i18n-alt="pf.fx.a1"><img src="media/pf-efekt-fontani.webp" width="480" height="566" loading="lazy" alt="Младоженци сред искрящи фонтани" data-i18n-alt="pf.fx.a2"><img src="media/pf-efekt-cvete.webp" width="520" height="571" loading="lazy" alt="Огнено цвете и целувка на младоженци" data-i18n-alt="pf.fx.a3">
 </div>
-<div class="pf-wide"><img src="media/pf-efekt-baloni.webp" width="640" height="410" loading="lazy" alt="Прозрачни балони с бели балончета, искрящи фонтани и дим"></div>
+<div class="pf-wide"><img src="media/pf-efekt-baloni.webp" width="640" height="410" loading="lazy" alt="Прозрачни балони с бели балончета, искрящи фонтани и дим" data-i18n-alt="pf.fx.a4"></div>
 </div>
 <div class="pf-sec" id="pf-360">
-<h3>360° фото будка</h3>
-<p>Снимане от всички ъгли: динамични снимки и видеа с музика и бумерангов ефект, които превръщат всеки момент в спомен.</p>
-<div class="pf-duo"><img src="media/pf-360-reklama.webp" width="640" height="535" loading="lazy" alt="Реклама на 360° фото будката на PE Party Events Agency"><img src="media/pf-360-budka.webp" width="520" height="693" loading="lazy" alt="360° фото будка с пръстеновидна лампа и червено въже"></div>
+<h3 data-i18n="pf.360.h">360° фото будка</h3>
+<p data-i18n="pf.360.p">Снимане от всички ъгли: динамични снимки и видеа с музика и бумерангов ефект, които превръщат всеки момент в спомен.</p>
+<div class="pf-duo"><img src="media/pf-360-reklama.webp" width="640" height="535" loading="lazy" alt="Реклама на 360° фото будката на PE Party Events Agency" data-i18n-alt="pf.360.a1"><img src="media/pf-360-budka.webp" width="520" height="693" loading="lazy" alt="360° фото будка с пръстеновидна лампа и червено въже" data-i18n-alt="pf.360.a2"></div>
 </div>
 <div class="pf-sec" id="pf-kontakti">
-<h3>Контакти</h3>
-<p>За да бъде вашето събитие незабравимо, свържете се с нас.</p>
+<h3 data-i18n="pf.contact">Контакти</h3>
+<p data-i18n="pf.contact.p">За да бъде вашето събитие незабравимо, свържете се с нас.</p>
 <ul class="pf-contacts">
-<li>Телефон: <a href="tel:+359882806711">0882 80 67 11</a> · <a href="tel:+359888035899">0888 03 58 99</a></li>
-<li>Имейл: <a href="mailto:agencia_djpepi@abv.bg">agencia_djpepi@abv.bg</a></li>
+<li data-i18n="pf.contact.tel">Телефон: <a href="tel:+359882806711">0882 80 67 11</a> · <a href="tel:+359888035899">0888 03 58 99</a></li>
+<li data-i18n="pf.contact.mail">Имейл: <a href="mailto:agencia_djpepi@abv.bg">agencia_djpepi@abv.bg</a></li>
 <li>Facebook: <a href="https://www.facebook.com/share/1DdizPdew8/" target="_blank" rel="noopener">PE Party Events Agency</a></li>
 <li>TikTok: <a href="https://www.tiktok.com/@pepartyeventsagency" target="_blank" rel="noopener">@pepartyeventsagency</a></li>
 <li>YouTube: <a href="https://youtube.com/@pepartyeventsagency" target="_blank" rel="noopener">@pepartyeventsagency</a></li>
 </ul>
 </div>
-<p class="pf-cta"><a class="btn" href="#oferta" data-close>Провери свободна дата</a></p>
+<p class="pf-cta"><a data-i18n="cta.check" class="btn" href="#oferta" data-close>Провери свободна дата</a></p>
 </div>
 </dialog>
 
@@ -450,20 +472,20 @@ setTimeout(function(){d.classList.remove('intro-pending')},9000);
 
 <footer>
 <div class="wrap">
-<b>PE Party Events Agency</b> · Карлово, кв. Розова долина<br>
+<b>PE Party Events Agency</b> · <span data-i18n="ft.addr">Карлово, кв. Розова долина</span><br>
 <a class="plain" href="mailto:agencia_djpepi@abv.bg">agencia_djpepi@abv.bg</a> · <a class="plain" href="tel:+359882806711">0882 80 67 11</a><br>
-<a class="plain" href="privacy.html">Политика за поверителност</a><span id="cookie-link" hidden> · <button type="button" class="linkbtn plain" id="cookie-settings">Бисквитки</button></span>
+<a class="plain" href="privacy.html" data-i18n="ft.privacy">Политика за поверителност</a><span id="cookie-link" hidden> · <button data-i18n="ck.title" type="button" class="linkbtn plain" id="cookie-settings">Бисквитки</button></span>
 </div>
 </footer>
 
-<nav class="sticky" id="sticky" aria-label="Бързи действия">
-<a class="s" href="tel:+359882806711">Обади се</a>
-<a class="p" href="#oferta">Провери дата</a>
+<nav class="sticky" id="sticky" aria-label="Бързи действия" data-i18n-aria-label="sticky.nav">
+<a data-i18n="sticky.call" class="s" href="tel:+359882806711">Обади се</a>
+<a data-i18n="sticky.check" class="p" href="#oferta">Провери дата</a>
 </nav>
 
-<div class="consent" id="consent" role="region" aria-label="Бисквитки" hidden>
-<p>Използваме бисквитки за статистика и реклами само с ваше съгласие. <a href="privacy.html#cookies">Повече</a></p>
-<div class="row"><button class="btn" type="button" data-consent="granted">Приемам</button><button class="btn ghost" type="button" data-consent="denied">Отказвам</button></div>
+<div class="consent" id="consent" role="region" aria-label="Бисквитки" data-i18n-aria-label="ck.region" hidden>
+<p data-i18n="ck.text">Използваме бисквитки за статистика и реклами само с ваше съгласие. <a href="privacy.html#cookies">Повече</a></p>
+<div class="row"><button data-i18n="ck.yes" class="btn" type="button" data-consent="granted">Приемам</button><button data-i18n="ck.no" class="btn ghost" type="button" data-consent="denied">Отказвам</button></div>
 </div>
 
 <script>
@@ -473,6 +495,7 @@ setTimeout(function(){d.classList.remove('intro-pending')},9000);
 var d=document.documentElement;
 if(!d.classList.contains('intro-pending'))return;
 try{sessionStorage.setItem('pe_intro','1')}catch(e){}
+var SK=({bg:'Пропуснете',en:'Skip',ro:'Omiteți'})[window.PE_LANG]||'Пропуснете';
 var slot=document.getElementById('brandLogo'),slotImg=slot&&slot.querySelector('img');
 if(!slotImg||!window.requestAnimationFrame){d.classList.remove('intro-pending');return}
 slotImg.style.visibility='hidden';
@@ -562,7 +585,7 @@ function start(){
   ov=document.createElement('div');ov.id='intro';ov.setAttribute('aria-hidden','true');ov.style.setProperty('--S',S+'px');
   var h='<div class="in-bg"></div><div class="in-glow"></div><div class="in-logo"><div class="in-inner"><i class="in-ring"></i><i class="in-ring"></i>';
   NAMES.forEach(function(n){h+='<img class="L" data-n="'+n+'" src="media/logo-'+n+'.webp" alt="" draggable="false">'});
-  h+='<div class="in-shine"></div><i class="in-spark"></i><i class="in-spark"></i></div></div><div class="in-skip">Пропуснете</div>';
+  h+='<div class="in-shine"></div><i class="in-spark"></i><i class="in-spark"></i></div></div><div class="in-skip">'+SK+'</div>';
   ov.innerHTML=h;
   els.bg=ov.querySelector('.in-bg');els.glow=ov.querySelector('.in-glow');els.logo=ov.querySelector('.in-logo');els.inner_=ov.querySelector('.in-inner');
   els.glowSize=Math.round(S*2.3);els.glow.style.width=els.glow.style.height=els.glowSize+'px';
@@ -589,6 +612,430 @@ NAMES.concat(['shine']).forEach(function(n){
 })();
 </script>
 <script>
+/* Преводи. Българският текст е в самата страница, тук са английският (en) и румънският (ro).
+   Ключът съвпада с data-i18n или data-i18n-атрибут в разметката. */
+var PE_I18N={
+"en":{
+"meta.title":"DJ and host for weddings and events in Karlovo – PE Party Events Agency",
+"meta.desc":"DJ, host, sound and effects for weddings, balls, christenings and corporate parties in Karlovo. Check whether your date is free.",
+"hero.h1":"Every guest will remember your event.",
+"hero.lead":"Weddings, balls, christenings and corporate parties: DJ, host, sound and effects from one team in Karlovo. You choose the date, we make sure the hall never stays empty.",
+"cta.check":"Check a free date",
+"proof.google":"<b>4.9 ★</b> on Google",
+"proof.sound":"<b>Sound provided for</b> Boban Zdravković, Toni Dimitrova, Mira, Guna Ivanova and others",
+"proof.reply":"<b>Reply</b> within a day",
+"about.h2":"Who are we?",
+"about.p1":"We are Petar and Petya Dingilovi, known as DJ PEPI and DJ PEPITA, the team behind PE Party Events Agency in Karlovo. We are both DJs and hosts, so the music and the programme of the evening go hand in hand.",
+"about.pepi.alt":"DJ PEPI – Petar Dingilov, with a microphone behind the decks",
+"about.pepi.role":"Petar Dingilov · DJ and host",
+"about.pepita.alt":"DJ PEPITA – Petya Dingilova behind the decks",
+"about.pepita.role":"Petya Dingilova · DJ and host",
+"about.p2":"We prepare a personal playlist based on your wishes and those of your guests, lead the key moments such as the rituals, the dances and the greetings, and provide sound, lighting and stage effects for weddings, balls, christenings, private parties and corporate events.",
+"about.btn":"See our portfolio",
+"why.h2":"Your event is one evening. The music decides how you will remember it.",
+"why.sub":"The most common worries of organisers, and how we solve them.",
+"why.1.h":"“Will the dance floor be empty?”",
+"why.1.p":"We build the playlist with you and read the room live. The mix changes with your guests, not with a list.",
+"why.2.h":"“Who will host the programme?”",
+"why.2.p":"The host and the DJ are one team. The rituals, greetings and dances follow a programme we agree on in advance.",
+"why.3.h":"“What if the equipment fails?”",
+"why.3.p":"Professional sound and lighting, and backup equipment comes with us to every event.",
+"gal.h2":"See what your hall could look like.",
+"gal.1":"First dance with cold smoke and fountains",
+"gal.2":"Cold fountains and balloons above the dance floor",
+"gal.3":"The newlyweds in cold smoke",
+"gal.4":"First dance with light effects and soap bubbles",
+"gal.5":"First dance in cold smoke and white balloons",
+"gal.6":"Beams of light over a festively set table",
+"gal.v1":"First dance with cold fountains and balloons",
+"gal.v2":"Cold smoke, lights and effects on the dance floor",
+"how.h2":"Book in 3 steps.",
+"how.1.h":"Send us the date and the venue.",
+"how.1.p":"The form takes 1 minute.",
+"how.2.h":"You get an offer within 24 hours.",
+"how.2.p":"With a clear price and what is included.",
+"how.3.h":"Meeting and deposit.",
+"how.3.p":"The date is yours, and we agree the programme together.",
+"rev.h2":"What our clients say.",
+"rev.link":"<span class=\"stars\">★★★★★</span> 4.9 from 12 reviews on Google",
+"rev.stars":"5 out of 5 stars",
+"rev.src":"Google review",
+"rev.note":"Reviews are shown in the language they were written in (Bulgarian).",
+"rev.artists":"We have also provided sound for: Rayna, DIA, Valya, Velislava and Iva Kostadinova, Plamena Petrova, Antoniya Markova, Tsveti Radoycheva and the duo “Expose”.",
+"form.h2":"Check whether your date is free.",
+"form.sub":"Fill in the form and we will reply with an offer within 24 hours. No obligation.",
+"f.date":"Event date",
+"f.type":"Type of event",
+"t.wedding":"Wedding",
+"t.christening":"Christening",
+"t.ball":"Graduation ball",
+"t.birthday":"Birthday",
+"t.corporate":"Corporate party",
+"f.venue":"City and venue",
+"f.venue.ph":"E.g. Karlovo, name of the hall…",
+"f.guests":"Number of guests",
+"f.guests.ph":"E.g. 120",
+"f.phone":"Phone",
+"f.phone.ph":"08xx xxx xxx or +xx xxx xxx xxx",
+"f.name":"Your name",
+"f.name.ph":"E.g. Maria",
+"f.submit":"Send enquiry",
+"f.consent":"By sending the form you agree that your details may be used to reply to your enquiry. <a href=\"privacy.html\">Privacy policy</a> (in Bulgarian).",
+"f.direct":"Or contact us directly: <a href=\"viber://chat?number=%2B359882806711\">Viber</a> · <a href=\"tel:+359882806711\">0882 80 67 11</a> · <a href=\"tel:+359888035899\">0888 03 58 99</a>",
+"faq.h2":"Frequently asked questions.",
+"faq.1.q":"What kinds of events do you work at?",
+"faq.1.a":"Weddings, balls, christenings, birthdays and corporate parties. The enquiry is the same, and the offer is put together according to the event.",
+"faq.2.q":"How far in advance should I book?",
+"faq.2.a":"For a Saturday in the season we recommend 6 to 12 months. Check your date even if the event is soon.",
+"faq.3.q":"Which cities do you work in?",
+"faq.3.a":"Karlovo, Plovdiv and the surrounding area. For other cities, just ask in your enquiry.",
+"faq.4.q":"Can I choose the songs?",
+"faq.4.a":"Yes. We prepare the playlist together: the songs you want and the ones you do not want to hear.",
+"faq.5.q":"Is there a deposit?",
+"faq.5.a":"The date is secured with a deposit, and the amount is stated in the offer.",
+"band.h2":"Free dates for 2027 are filling up.",
+"band.p":"Check yours today.",
+"pf.title":"Portfolio",
+"pf.close":"Close the portfolio",
+"pf.nav":"Portfolio contents",
+"pf.nav.about":"About Petar",
+"pf.venues":"Venues",
+"pf.artists":"Artists",
+"pf.styles":"Styles",
+"pf.team":"Team",
+"pf.bios":"Biographies",
+"pf.equip":"Equipment",
+"pf.effects.nav":"Effects",
+"pf.360.nav":"360° booth",
+"pf.contact":"Contact",
+"pf.pepi.alt":"DJ PEPI – Petar Dingilov with a microphone behind the decks",
+"pf.pepi.h":"Petar Dingilov, DJ PEPI",
+"pf.t1":"<b>2005</b> First steps as a DJ at the “Passport” club in Sopot and at “OPIUM night bar” in Karlovo.",
+"pf.t2":"<b>2007</b> Work in Plovdiv: the restaurants “Ostrova” and “Marbeya” and the four-star hotel “Intelkoop”. At the hotel he provided sound for dozens of dance groups and ensembles, among them “Pirin”, “Trakia”, “Nestini”, “Anteria” and “Hop-Trop”.",
+"pf.t3":"<b>2005–2015</b> Provides sound for private events and celebrations: weddings, christenings, anniversaries, and also events of high-profile business and political figures.",
+"pf.t4":"<b>2015–2023</b> Part of the music agency SPS Music Agency and its portfolio.",
+"pf.venues.p":"Hotels and resorts in Razlog, Bansko, Banya and Velingrad:",
+"pf.v1":"Pirin Golf and Spa and the restaurants of the resort",
+"pf.v2":"Hotel “Katarino”",
+"pf.v3":"Grand Hotel Bansko",
+"pf.v4":"Aparthotel “Saint George Palace”",
+"pf.v5":"Hotel “Kempinski”",
+"pf.v6":"Grand Arena Bansko",
+"pf.v7":"Hotel “Belvedere”",
+"pf.v8":"Spa hotel “Sveti Spas”",
+"pf.v9":"Spa club “Bor”",
+"pf.artists.p":"Artists we have provided sound for: Boban Zdravković, Toni Dimitrova, Rayna, DIA, Valya, Mira, Guna Ivanova, Velislava and Iva Kostadinova, Plamena Petrova, Antoniya Markova, Tsveti Radoycheva, the duo “Expose” and many others.",
+"pf.styles.p":"We play a wide variety of music, according to the wishes and taste of the client:",
+"pf.s1":"Bulgarian folk",
+"pf.s2":"Pop-folk",
+"pf.s3":"Pop",
+"pf.s4":"Estrada (light pop)",
+"pf.s5":"Rock",
+"pf.s6":"Latin",
+"pf.s7":"Greek",
+"pf.s8":"Serbian",
+"pf.s9":"Romanian",
+"pf.s10":"Turkish and oriental",
+"pf.s11":"Russian romances",
+"pf.s12":"French chansons",
+"pf.s13":"Italian",
+"pf.s14":"English-language hits",
+"pf.s15":"Evergreens",
+"pf.s16":"and more",
+"pf.team.ppl1":"Petar Dingilov<br><span class=\"note\">DJ and host</span>",
+"pf.team.ppl3":"Petya Peycheva<br><span class=\"note\">DJ and host</span>",
+"pf.team.a1":"Petar Dingilov, DJ PEPI, behind the decks",
+"pf.team.a2":"DJ PEPI and DJ PEPITA",
+"pf.team.a3":"Petya Peycheva, DJ PEPITA, with a microphone",
+"pf.team.p":"The team includes a sound engineer, a lighting technician and a photographer.",
+"pf.bio.a1":"Petar Dingilov in a white shirt and bow tie, with a microphone",
+"pf.bio.n1":"Petar Dingilov",
+"pf.edu":"Education",
+"pf.bio.e1":"2001–2005, Technical school of mechanical engineering, internal combustion engines, Karlovo.",
+"pf.work":"Work experience",
+"pf.bio.w1":"Since 2001: DJ and host at weddings and parties across Bulgaria.<br>Since 2005: serving in the Bulgarian Army, unit in Karlovo.",
+"pf.hobby":"Hobby",
+"pf.bio.h1":"Since 2020: amateur pilot, paraglider and hang glider.",
+"pf.licence":"Driving licence",
+"pf.bio.l1":"Professional, category C.",
+"pf.bio.a2":"Petya Peycheva with headphones behind the decks",
+"pf.bio.n2":"Petya Peycheva",
+"pf.bio.e2":"2011–2015, Krum Popov Vocational High School, Levski, specialising in “Entrepreneurship”.",
+"pf.bio.w2":"Since 2015: DJ and host at weddings and parties across Bulgaria.",
+"pf.hobbies":"Hobbies",
+"pf.bio.h2":"Singing, drawing, motorsport fan.",
+"pf.bio.l2":"Category B.",
+"pf.eq.h1":"Speakers",
+"pf.eq.h2":"Lighting",
+"pf.eq.h3":"Microphones",
+"pf.eq.h4":"DJ controllers",
+"pf.eq.h5":"Mixing desks",
+"pf.eq.1":"2 × RCF 712",
+"pf.eq.2":"2 × RCF 715",
+"pf.eq.3":"4 × RCF 3108 SUB",
+"pf.eq.4":"2 × RCF 905 SUB",
+"pf.eq.5":"2 × Beam Spot 250 W",
+"pf.eq.6":"4 × PAR lights 9/18",
+"pf.eq.7":"2 × moving heads",
+"pf.eq.8":"2 × spotlights",
+"pf.eq.9":"1 × 350 W strobe",
+"pf.eq.10":"2 × Shure 87A",
+"pf.eq.11":"2 × Pioneer DDJ-SX2",
+"pf.eq.12":"2 × Yamaha mixing desk",
+"pf.eq.13":"1 × Dynacord CMS 600 mixing desk, in a case with a built-in microphone, ready to provide sound for a performing artist",
+"pf.eq.14":"Smoke machine and heavy smoke machine",
+"pf.eq.15":"Bubble machine (soap bubbles)",
+"pf.eq.16":"4 × spark fountains",
+"pf.fx.h":"Stage effects",
+"pf.fx1":"Heavy smoke",
+"pf.fx2":"Spark fountains",
+"pf.fx3":"Exploding balloons",
+"pf.fx4":"Fire flower",
+"pf.fx5":"Colour fireworks",
+"pf.fx.a1":"First dance in heavy smoke",
+"pf.fx.a2":"Newlyweds among spark fountains",
+"pf.fx.a3":"Fire flower and a kiss between the newlyweds",
+"pf.fx.a4":"Clear balloons with white mini-balloons inside, spark fountains and smoke",
+"pf.360.h":"360° photo booth",
+"pf.360.p":"Shot from every angle: dynamic photos and videos with music and a boomerang effect that turn every moment into a memory.",
+"pf.360.a1":"Advert for the 360° photo booth of PE Party Events Agency",
+"pf.360.a2":"360° photo booth with a ring light and a red rope",
+"pf.contact.p":"To make your event unforgettable, get in touch with us.",
+"pf.contact.tel":"Phone: <a href=\"tel:+359882806711\">0882 80 67 11</a> · <a href=\"tel:+359888035899\">0888 03 58 99</a>",
+"pf.contact.mail":"Email: <a href=\"mailto:agencia_djpepi@abv.bg\">agencia_djpepi@abv.bg</a>",
+"ft.addr":"Karlovo, Rozova Dolina district",
+"ft.privacy":"Privacy policy (in Bulgarian)",
+"ck.title":"Cookies",
+"sticky.nav":"Quick actions",
+"sticky.call":"Call us",
+"sticky.check":"Check date",
+"ck.region":"Cookies",
+"ck.text":"We use cookies for statistics and ads only with your consent. <a href=\"privacy.html#cookies\">More</a>",
+"ck.yes":"Accept",
+"ck.no":"Decline",
+"js.sent":"Your enquiry has been sent. We will reply within 24 hours. In urgent cases, call 0882 80 67 11.",
+"js.mailto":"Your email app is opening with the enquiry. If it does not open, call 0882 80 67 11.",
+"js.fail":"Your enquiry was not sent. Call 0882 80 67 11 or write to us on Viber.",
+"js.need":"Please fill in the date and a phone number.",
+"js.past":"The date cannot be in the past.",
+"js.phone":"Please check the phone number, e.g. 08xx xxx xxx or +359 88x xxx xxx.",
+"js.busy":"This date looks taken. You can still send an enquiry and we will suggest nearby free dates.",
+"js.video1":"Video review 1",
+"js.video2":"Video review 2",
+"js.video3":"Video review 3"
+},
+"ro":{
+"meta.title":"DJ și prezentatoare pentru nunți și evenimente în Karlovo – PE Party Events Agency",
+"meta.desc":"DJ, prezentatoare, sonorizare și efecte pentru nunți, baluri, botezuri și petreceri corporate în Karlovo. Verificați dacă data dumneavoastră este liberă.",
+"hero.h1":"Toți invitații vor ține minte evenimentul dumneavoastră.",
+"hero.lead":"Nunți, baluri, botezuri și petreceri corporate: DJ, prezentatoare, sonorizare și efecte de la o singură echipă din Karlovo. Dumneavoastră alegeți data, noi ne asigurăm că sala nu rămâne goală.",
+"cta.check":"Verificați o dată liberă",
+"proof.google":"<b>4,9 ★</b> pe Google",
+"proof.sound":"<b>Sonorizare pentru</b> Boban Zdravković, Toni Dimitrova, Mira, Guna Ivanova și alții",
+"proof.reply":"<b>Răspuns</b> în decurs de o zi",
+"about.h2":"Cine suntem?",
+"about.p1":"Suntem Petar și Petya Dingilovi, cunoscuți ca DJ PEPI și DJ PEPITA, echipa din spatele PE Party Events Agency din Karlovo. Amândoi suntem DJ și prezentatori, așa că muzica și programul serii merg mână în mână.",
+"about.pepi.alt":"DJ PEPI – Petar Dingilov, cu microfonul în spatele pupitrului DJ",
+"about.pepi.role":"Petar Dingilov · DJ și prezentator",
+"about.pepita.alt":"DJ PEPITA – Petya Dingilova la pupitrul DJ",
+"about.pepita.role":"Petya Dingilova · DJ și prezentatoare",
+"about.p2":"Pregătim o listă de melodii personalizată după dorințele dumneavoastră și ale invitaților, conducem momentele importante, precum ritualurile, dansurile și urările, și asigurăm sonorizare, iluminat și efecte scenice pentru nunți, baluri, botezuri, petreceri private și evenimente corporate.",
+"about.btn":"Vedeți portofoliul",
+"why.h2":"Evenimentul dumneavoastră înseamnă o singură seară. Muzica decide cum o veți ține minte.",
+"why.sub":"Cele mai frecvente îngrijorări ale organizatorilor și cum le rezolvăm.",
+"why.1.h":"„Va rămâne ringul de dans gol?”",
+"why.1.p":"Facem lista de melodii împreună cu dumneavoastră și „citim” sala pe viu. Mixul se schimbă după invitați, nu după o listă.",
+"why.2.h":"„Cine va prezenta programul?”",
+"why.2.p":"Prezentatoarea și DJ-ul sunt o singură echipă. Ritualurile, urările și dansurile urmează un program pe care îl stabilim din timp.",
+"why.3.h":"„Dar dacă aparatura se defectează?”",
+"why.3.p":"Sonorizare și iluminat profesionale, iar aparatura de rezervă vine cu noi la fiecare eveniment.",
+"gal.h2":"Vedeți cum ar putea arăta sala dumneavoastră.",
+"gal.1":"Primul dans cu fum rece și fântâni",
+"gal.2":"Fântâni reci și baloane deasupra ringului de dans",
+"gal.3":"Mirii în fum rece",
+"gal.4":"Primul dans cu efecte de lumini și baloane de săpun",
+"gal.5":"Primul dans în fum rece și baloane albe",
+"gal.6":"Raze de lumină deasupra unei mese festiv aranjate",
+"gal.v1":"Primul dans cu fântâni reci și baloane",
+"gal.v2":"Fum rece, lumini și efecte pe ringul de dans",
+"how.h2":"Rezervați în 3 pași.",
+"how.1.h":"Ne trimiteți data și sala.",
+"how.1.p":"Formularul durează 1 minut.",
+"how.2.h":"Primiți oferta în cel mult 24 de ore.",
+"how.2.p":"Cu preț clar și ce include.",
+"how.3.h":"Întâlnire și avans.",
+"how.3.p":"Data este a dumneavoastră, iar programul îl stabilim împreună.",
+"rev.h2":"Ce spun clienții noștri.",
+"rev.link":"<span class=\"stars\">★★★★★</span> 4,9 din 12 recenzii pe Google",
+"rev.stars":"5 din 5 stele",
+"rev.src":"Recenzie Google",
+"rev.note":"Recenziile sunt afișate în limba în care au fost scrise (bulgară).",
+"rev.artists":"Am mai asigurat sonorizarea pentru: Rayna, DIA, Valya, Velislava și Iva Kostadinova, Plamena Petrova, Antoniya Markova, Tsveti Radoycheva și duetul „Expose”.",
+"form.h2":"Verificați dacă data dumneavoastră este liberă.",
+"form.sub":"Completați formularul și vă răspundem cu o ofertă în cel mult 24 de ore. Fără obligații.",
+"f.date":"Data evenimentului",
+"f.type":"Tipul evenimentului",
+"t.wedding":"Nuntă",
+"t.christening":"Botez",
+"t.ball":"Bal de absolvire",
+"t.birthday":"Zi de naștere",
+"t.corporate":"Petrecere corporate",
+"f.venue":"Orașul și sala",
+"f.venue.ph":"Ex.: Karlovo, sala…",
+"f.guests":"Numărul de invitați",
+"f.guests.ph":"Ex.: 120",
+"f.phone":"Telefon",
+"f.phone.ph":"08xx xxx xxx sau +40 7xx xxx xxx",
+"f.name":"Numele dumneavoastră",
+"f.name.ph":"Ex.: Maria",
+"f.submit":"Trimite solicitarea",
+"f.consent":"Prin trimiterea formularului sunteți de acord ca datele dumneavoastră să fie folosite pentru a răspunde solicitării. <a href=\"privacy.html\">Politica de confidențialitate</a> (în limba bulgară).",
+"f.direct":"Sau scrieți-ne direct: <a href=\"viber://chat?number=%2B359882806711\">Viber</a> · <a href=\"tel:+359882806711\">0882 80 67 11</a> · <a href=\"tel:+359888035899\">0888 03 58 99</a>",
+"faq.h2":"Întrebări frecvente.",
+"faq.1.q":"La ce fel de evenimente lucrați?",
+"faq.1.a":"La nunți, baluri, botezuri, zile de naștere și petreceri corporate. Solicitarea se face la fel, iar oferta se întocmește în funcție de eveniment.",
+"faq.2.q":"Cu cât timp înainte să rezerv?",
+"faq.2.a":"Pentru o sâmbătă în sezon recomandăm 6–12 luni. Verificați data chiar dacă evenimentul este aproape.",
+"faq.3.q":"În ce orașe lucrați?",
+"faq.3.a":"Karlovo, Plovdiv și împrejurimi. Pentru alte orașe, întrebați în solicitare.",
+"faq.4.q":"Pot alege melodiile?",
+"faq.4.a":"Da. Pregătim lista de melodii împreună: cele pe care le doriți și cele pe care nu doriți să le auziți.",
+"faq.5.q":"Se plătește avans?",
+"faq.5.a":"Data se rezervă printr-un avans, iar suma se stabilește în ofertă.",
+"band.h2":"Datele libere pentru 2027 se ocupă.",
+"band.p":"Verificați-o chiar astăzi.",
+"pf.title":"Portofoliu",
+"pf.close":"Închide portofoliul",
+"pf.nav":"Cuprinsul portofoliului",
+"pf.nav.about":"Despre Petar",
+"pf.venues":"Locații",
+"pf.artists":"Artiști",
+"pf.styles":"Stiluri",
+"pf.team":"Echipa",
+"pf.bios":"Biografii",
+"pf.equip":"Echipamente",
+"pf.effects.nav":"Efecte",
+"pf.360.nav":"Cabină 360°",
+"pf.contact":"Contact",
+"pf.pepi.alt":"DJ PEPI – Petar Dingilov cu microfonul în spatele pupitrului DJ",
+"pf.pepi.h":"Petar Dingilov, DJ PEPI",
+"pf.t1":"<b>2005</b> Primii pași ca DJ în clubul „Passport” din Sopot și în „OPIUM night bar” din Karlovo.",
+"pf.t2":"<b>2007</b> Lucrează la Plovdiv: restaurantele „Ostrova” și „Marbeya” și hotelul de patru stele „Intelkoop”. În hotel a asigurat sonorizarea pentru zeci de grupuri de dans și ansambluri, printre care „Pirin”, „Trakia”, „Nestini”, „Anteria” și „Hop-Trop”.",
+"pf.t3":"<b>2005–2015</b> Asigură sonorizarea evenimentelor private și a petrecerilor: nunți, botezuri, aniversări, precum și evenimente ale unor personalități de rang înalt din mediul de afaceri și politic.",
+"pf.t4":"<b>2015–2023</b> Parte a agenției muzicale SPS Music Agency și a portofoliului acesteia.",
+"pf.venues.p":"Hoteluri și complexuri în Razlog, Bansko, Banya și Velingrad:",
+"pf.v1":"Pirin Golf and Spa și restaurantele complexului",
+"pf.v2":"Hotel „Katarino”",
+"pf.v3":"Grand Hotel Bansko",
+"pf.v4":"Aparthotel „Saint George Palace”",
+"pf.v5":"Hotel „Kempinski”",
+"pf.v6":"Grand Arena Bansko",
+"pf.v7":"Hotel „Belvedere”",
+"pf.v8":"Hotel SPA „Sveti Spas”",
+"pf.v9":"Club SPA „Bor”",
+"pf.artists.p":"Artiști pentru care am asigurat sonorizarea: Boban Zdravković, Toni Dimitrova, Rayna, DIA, Valya, Mira, Guna Ivanova, Velislava și Iva Kostadinova, Plamena Petrova, Antoniya Markova, Tsveti Radoycheva, duetul „Expose” și mulți alții.",
+"pf.styles.p":"Punem muzică variată, după dorința și gustul clientului:",
+"pf.s1":"Populară bulgărească",
+"pf.s2":"Pop-folk",
+"pf.s3":"Pop",
+"pf.s4":"Muzică de estradă",
+"pf.s5":"Rock",
+"pf.s6":"Latino",
+"pf.s7":"Grecească",
+"pf.s8":"Sârbească",
+"pf.s9":"Românească",
+"pf.s10":"Turcească și orientală",
+"pf.s11":"Romanțe rusești",
+"pf.s12":"Șansonete franceze",
+"pf.s13":"Italiană",
+"pf.s14":"Hituri în limba engleză",
+"pf.s15":"Evergreen-uri",
+"pf.s16":"și multe altele",
+"pf.team.ppl1":"Petar Dingilov<br><span class=\"note\">DJ și prezentator</span>",
+"pf.team.ppl3":"Petya Peycheva<br><span class=\"note\">DJ și prezentatoare</span>",
+"pf.team.a1":"Petar Dingilov, DJ PEPI, la pupitrul DJ",
+"pf.team.a2":"DJ PEPI și DJ PEPITA",
+"pf.team.a3":"Petya Peycheva, DJ PEPITA, cu microfonul",
+"pf.team.p":"Echipa include un sonorist, un luminist și un fotograf.",
+"pf.bio.a1":"Petar Dingilov în cămașă albă și papion, cu microfonul",
+"pf.bio.n1":"Petar Dingilov",
+"pf.edu":"Studii",
+"pf.bio.e1":"2001–2005, Școala tehnică de mecanotehnică, motoare cu ardere internă, Karlovo.",
+"pf.work":"Experiență profesională",
+"pf.bio.w1":"Din 2001 până în prezent: DJ și prezentator la nunți și petreceri în toată Bulgaria.<br>Din 2005 până în prezent: militar în Armata Bulgară, unitate din Karlovo.",
+"pf.hobby":"Hobby",
+"pf.bio.h1":"Din 2020: pilot amator, parapantist și deltaplanist.",
+"pf.licence":"Permis de conducere",
+"pf.bio.l1":"Profesional, categoria C.",
+"pf.bio.a2":"Petya Peycheva cu căști la pupitrul DJ",
+"pf.bio.n2":"Petya Peycheva",
+"pf.bio.e2":"2011–2015, Liceul profesional „Krum Popov”, Levski, specializarea „Antreprenoriat”.",
+"pf.bio.w2":"Din 2015 până în prezent: DJ și prezentatoare la nunți și petreceri în toată Bulgaria.",
+"pf.hobbies":"Hobby-uri",
+"pf.bio.h2":"Cântat, desen, pasionată de sporturi cu motor.",
+"pf.bio.l2":"Categoria B.",
+"pf.eq.h1":"Boxe",
+"pf.eq.h2":"Iluminat",
+"pf.eq.h3":"Microfoane",
+"pf.eq.h4":"Console DJ",
+"pf.eq.h5":"Mixere",
+"pf.eq.1":"2 buc. RCF 712",
+"pf.eq.2":"2 buc. RCF 715",
+"pf.eq.3":"4 buc. RCF 3108 SUB",
+"pf.eq.4":"2 buc. RCF 905 SUB",
+"pf.eq.5":"2 buc. Beam Spot 250 W",
+"pf.eq.6":"4 buc. proiectoare PAR 9/18",
+"pf.eq.7":"2 buc. capete mobile (moving head)",
+"pf.eq.8":"2 buc. spoturi",
+"pf.eq.9":"1 buc. stroboscop 350 W",
+"pf.eq.10":"2 buc. Shure 87A",
+"pf.eq.11":"2 buc. Pioneer DDJ-SX2",
+"pf.eq.12":"2 buc. mixer Yamaha",
+"pf.eq.13":"1 buc. mixer Dynacord CMS 600, în case cu microfon încorporat, gata pentru sonorizarea unui artist",
+"pf.eq.14":"Mașină de fum și mașină de fum greu",
+"pf.eq.15":"Mașină de baloane de săpun",
+"pf.eq.16":"4 buc. fântâni de scântei",
+"pf.fx.h":"Efecte scenice",
+"pf.fx1":"Fum greu",
+"pf.fx2":"Fântâni de scântei",
+"pf.fx3":"Baloane explozive",
+"pf.fx4":"Floare de foc",
+"pf.fx5":"Artificii colorate",
+"pf.fx.a1":"Primul dans în fum greu",
+"pf.fx.a2":"Miri printre fântâni de scântei",
+"pf.fx.a3":"Floare de foc și un sărut între miri",
+"pf.fx.a4":"Baloane transparente cu baloane mici albe, fântâni de scântei și fum",
+"pf.360.h":"Cabină foto 360°",
+"pf.360.p":"Fotografiere din toate unghiurile: fotografii și videoclipuri dinamice, cu muzică și efect de bumerang, care transformă fiecare moment într-o amintire.",
+"pf.360.a1":"Reclamă pentru cabina foto 360° a PE Party Events Agency",
+"pf.360.a2":"Cabină foto 360° cu lampă circulară și cordon roșu",
+"pf.contact.p":"Pentru ca evenimentul dumneavoastră să fie de neuitat, contactați-ne.",
+"pf.contact.tel":"Telefon: <a href=\"tel:+359882806711\">0882 80 67 11</a> · <a href=\"tel:+359888035899\">0888 03 58 99</a>",
+"pf.contact.mail":"E-mail: <a href=\"mailto:agencia_djpepi@abv.bg\">agencia_djpepi@abv.bg</a>",
+"ft.addr":"Karlovo, cartierul Rozova Dolina",
+"ft.privacy":"Politica de confidențialitate (în limba bulgară)",
+"ck.title":"Cookie-uri",
+"sticky.nav":"Acțiuni rapide",
+"sticky.call":"Sunați",
+"sticky.check":"Verifică data",
+"ck.region":"Cookie-uri",
+"ck.text":"Folosim cookie-uri pentru statistici și reclame doar cu acordul dumneavoastră. <a href=\"privacy.html#cookies\">Mai multe</a>",
+"ck.yes":"Accept",
+"ck.no":"Refuz",
+"js.sent":"Solicitarea a fost trimisă. Vă răspundem în cel mult 24 de ore. În caz de urgență, sunați la 0882 80 67 11.",
+"js.mailto":"Aplicația de e-mail se deschide cu solicitarea. Dacă nu se deschide, sunați la 0882 80 67 11.",
+"js.fail":"Solicitarea nu a fost trimisă. Sunați la 0882 80 67 11 sau scrieți-ne pe Viber.",
+"js.need":"Completați data și numărul de telefon.",
+"js.past":"Data nu poate fi în trecut.",
+"js.phone":"Verificați numărul de telefon, de ex. 08xx xxx xxx sau +40 7xx xxx xxx.",
+"js.busy":"Această dată pare ocupată. Puteți trimite solicitarea și vă vom propune date libere apropiate.",
+"js.video1":"Recenzie video 1",
+"js.video2":"Recenzie video 2",
+"js.video3":"Recenzie video 3"
+}
+};
+</script>
+<script>
 /* ============ НАСТРОЙКИ: попълнете тук ============ */
 var CONFIG = {
   FORM_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwa0_MYqg2w-Nmry9TTYODmeGyvldDlsG4DJiBcDHShiZrD1UM3g_EHkMgaPvenVcuP/exec',  // URL за получаване на запитванията: Google Apps Script (/exec), Formspree или Web3Forms
@@ -613,6 +1060,8 @@ var TXT={
   phone:'Проверете телефона, напр. 08xx xxx xxx.',
   busy:'Тази дата изглежда заета. Можете да изпратите запитване и ще ви предложим близки свободни дати.'
 };
+var LANG=window.PE_LANG||'bg',JSBG={};
+Object.keys(TXT).forEach(function(k){JSBG['js.'+k]=TXT[k]});
 
 /* ---------- Проследяване (само със съгласие) ---------- */
 var MAP={
@@ -746,6 +1195,7 @@ f.addEventListener('submit',function(e){
   if(BUSY[date])d.set('date_flag','заета по календара');
   Object.keys(CONFIG.FORM_FIELDS).forEach(function(k){d.set(k,CONFIG.FORM_FIELDS[k])});
   Object.keys(ATTR).forEach(function(k){d.set(k,ATTR[k])});
+  d.set('lang',LANG);if(LANG!=='bg')d.set('page',(ATTR.page||'')+'?lang='+LANG);   /* на какъв език е страницата, за да знаете на какъв да отговорите */
 
   if(!CONFIG.FORM_ENDPOINT){ /* още няма настроен адрес: стария начин през пощенския клиент */
     var body=['Дата: '+date,'Събитие: '+d.get('type'),'Град и зала: '+d.get('venue'),'Гости: '+d.get('guests'),'Име: '+d.get('name'),'Телефон: '+phone].join('\n');
@@ -796,18 +1246,63 @@ if(pf&&pfBtn){
 }
 
 /* ---------- Видео отзиви: показват се само ако има истински видеофайл ---------- */
-$$('[data-review]').forEach(function(card){
+$$('[data-review]').forEach(function(card,i){
   var box=$('[data-video]',card),src=box&&box.getAttribute('data-video');
   if(!src)return;
   var cap=box.textContent,poster=box.getAttribute('data-poster'),v=document.createElement('video');
+  box.removeAttribute('data-i18n');   /* това поле вече държи видео, не текст за превод */
   v.controls=true;v.setAttribute('playsinline','');v.preload=poster?'none':'metadata';
   if(poster)v.poster=poster;
-  v.setAttribute('aria-label',cap);
+  v.setAttribute('aria-label',cap);JSBG['js.video'+(i+1)]=cap;v.setAttribute('data-i18n-aria-label','js.video'+(i+1));
   v.src=src;
   v.onerror=function(){card.hidden=true};
   box.textContent='';box.classList.add('has-media');box.appendChild(v);
   card.hidden=false;$('#reviews').hidden=false;
 });
+
+/* ---------- Език: български (текстът в страницата), английски и румънски (речникът PE_I18N) ---------- */
+var I18N=window.PE_I18N||{},BGD={},ATTRS=['alt','aria-label','placeholder'],sel=$('#lang'),MSGK=['sent','mailto','fail','need','past','phone','busy'];
+$$('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(!(k in BGD))BGD[k]=el.innerHTML});
+ATTRS.forEach(function(at){$$('[data-i18n-'+at+']').forEach(function(el){var k=el.getAttribute('data-i18n-'+at);if(!(k in BGD))BGD[k]=el.getAttribute(at)})});
+BGD['meta.title']=document.title;
+var mdesc=$('meta[name="description"]');BGD['meta.desc']=mdesc?mdesc.getAttribute('content'):'';
+function T(k){
+  var dd=LANG!=='bg'&&I18N[LANG];
+  if(dd&&dd[k]!=null)return dd[k];
+  return k in BGD?BGD[k]:(k in JSBG?JSBG[k]:'');
+}
+function metaSet(q,at,v){var el=$(q);if(el)el.setAttribute(at,v)}
+function setLang(lang){
+  var old={};MSGK.forEach(function(k){old[k]=TXT[k]});
+  LANG=lang;
+  document.documentElement.lang=lang;
+  if(sel&&sel.value!==lang)sel.value=lang;
+  $$('[data-i18n]').forEach(function(el){el.innerHTML=T(el.getAttribute('data-i18n'))});
+  ATTRS.forEach(function(at){$$('[data-i18n-'+at+']').forEach(function(el){el.setAttribute(at,T(el.getAttribute('data-i18n-'+at)))})});
+  $$('[data-nonbg]').forEach(function(el){el.hidden=lang==='bg'});
+  var ti=T('meta.title'),de=T('meta.desc'),url='https://pepartyevents.agency/'+(lang==='bg'?'':'?lang='+lang);
+  document.title=ti;
+  metaSet('meta[name="description"]','content',de);
+  metaSet('meta[property="og:title"]','content',ti);metaSet('meta[property="og:description"]','content',de);
+  metaSet('meta[name="twitter:title"]','content',ti);metaSet('meta[name="twitter:description"]','content',de);
+  metaSet('link[rel="canonical"]','href',url);metaSet('meta[property="og:url"]','content',url);
+  metaSet('meta[property="og:locale"]','content',{bg:'bg_BG',en:'en_GB',ro:'ro_RO'}[lang]);
+  MSGK.forEach(function(k){TXT[k]=T('js.'+k)});
+  [ok,err,warn].forEach(function(n){var t=n.textContent;if(!t)return;for(var k in old){if(old[k]===t){n.textContent=TXT[k];break}}});
+}
+function setUrl(lang){
+  try{var u=new URL(location.href);if(lang==='bg')u.searchParams.delete('lang');else u.searchParams.set('lang',lang);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+}
+if(sel){
+  sel.addEventListener('change',function(){
+    var v=sel.value;if(v!=='bg'&&!I18N[v])return;
+    setLang(v);setUrl(v);
+    try{localStorage.setItem('pe_lang',v)}catch(e){}
+  });
+}
+if(LANG!=='bg')setLang(LANG);else if(sel)sel.value='bg';
+if(/[?&]lang=(bg|en|ro)(&|$)/.test(location.search)){try{localStorage.setItem('pe_lang',LANG)}catch(e){}}
+document.documentElement.classList.remove('i18n-pending');
 })();
 </script>
 </body>
